@@ -1,6 +1,5 @@
 import Entity from "../../@shared/entity/entity.abstract";
 import Notification from "../../@shared/notification/notification";
-import NotificationError from "../../@shared/notification/notification.error";
 import ProductValidatorFactory from "../factory/product.validator.factory";
 import ProductInterface from "./product.interface";
 
@@ -14,9 +13,6 @@ export default class Product extends Entity implements ProductInterface {
     this._name = name;
     this._price = price;
     this.validate();
-    if (this.notification.hasErrors()) {
-      throw new NotificationError(this.notification.getErrors());
-    }
   }
 
   get name(): string {
@@ -27,22 +23,20 @@ export default class Product extends Entity implements ProductInterface {
     return this._price;
   }
 
+  isValid(): boolean {
+    return !this.notification.hasErrors();
+  }
+
   changeName(name: string): void {
     this._name = name;
     this.notification = new Notification();
     this.validate();
-    if (this.notification.hasErrors()) {
-      throw new NotificationError(this.notification.getErrors());
-    }
   }
 
   changePrice(price: number): void {
     this._price = price;
     this.notification = new Notification();
     this.validate();
-    if (this.notification.hasErrors()) {
-      throw new NotificationError(this.notification.getErrors());
-    }
   }
 
   validate(): void {
